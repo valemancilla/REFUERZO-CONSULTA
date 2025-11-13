@@ -1,0 +1,22 @@
+-- Nivel 2 — Funciones y agregación (COUNT, SUM, AVG, MIN/MAX, GROUP BY, HAVING)
+
+-- 1. ¿Cuántos **parques** hay en total?
+select count(*) as total_parques from parque_natural;
+-- 2. ¿Cuántos **visitantes** por **profesion**? (profesion, total)
+select profesion,count(*) as total from visitante group by profesion;
+-- 3. Promedio y máximo de `precio_x_noche` por **categoria** de alojamiento.
+select categoria,avg(precio_x_noche) as promedio,max(precio_x_noche) as precio_maximo from alojamiento group by categoria ;
+-- 4. Total de **áreas** por **parque** (parque_id, total_areas) y qué parques tienen **al menos 2 áreas**.
+select parque_id, count(*) as total_parque from area2 group by parque_id having count(*) >= 2; -- no hay datos superiores o iguales a 2
+-- 5. Promedio de `sueldo` del **personal** por **parque**.
+SELECT AVG(p.sueldo) AS Promedio, p.parque_natural_id FROM personal_parque p
+GROUP BY p.parque_natural_id;
+-- 6. Suma de **presupuesto** por **año** (`YEAR(periodo_de_realizacion)`) en `proyectos_de_investigacion`.
+select year(periodo_de_realizacion) as anio, 
+sum(presupuesto) as presupuesto from proyectos_de_investigacion 
+group by periodo_de_realizacion ;
+
+-- 7. Número de **especies** por `tipo` (Vegetal/Animal/Mineral) con **HAVING** para mostrar solo tipos con **≥ 10** especies.
+select tipo,count(*) from especies group by tipo having count(*)>=10
+-- 8. Precio **mínimo, máximo y promedio** de alojamiento por **parque_natural_id**.
+select parque_natural_id,avg(precio_x_noche) as promedio,max(precio_x_noche) as precio_maximo,min(precio_x_noche) as precio_minimo from alojamiento group by parque_natural_id  order by parque_natural_id;

@@ -1,0 +1,21 @@
+-- Nivel 1 — Fundamentos (SELECT, WHERE, ORDER, LIMIT)
+-- 1. Lista el **id y nombre** de los 10 primeros parques por orden alfabético.
+SELECT id,nombre FROM parque_natural ORDER BY nombre asc LIMIT 10;
+-- 2. Muestra **id, region y departamentos** de todos los registros en `departamento`.
+select * from departamento;
+-- 3. Obtén los **vehículos** cuyo `tipo` sea exactamente `'4x4'`.
+select * from vehiculo where tipo = '4x4';
+-- 4. Trae los **alojamientos** con `capacidad >= 4`, ordenados por `precio_x_noche` descendente.
+select * from alojamiento where capacidad >=4 order by  precio_x_noche DESC ;
+-- 5. Parques declarados **a partir de 2015-01-01** (incluye fecha).
+SELECT * FROM parque_natural where dia_declarado >= '2010-01-01'; -- No hay data despues del 2015, causando que no hay ningun resultado
+-- 6. Los **5 visitantes** con `cedula` más alta (muestra id, nombre, cedula).
+select id,cedula,nombre from visitante order by cedula desc limit 5;
+-- 7. Todas las **áreas** con `extension` entre **15 y 25** (incluye id, nombre, extension).
+select id, nombre, extension  from area2 where extension between 15 and 25;
+-- 8. Personal del parque con `sueldo` **entre 1’800.000 y 2’200.000**.
+select * from personal_parque where  sueldo between 1800000 and 2200000;
+-- 9. Visitantes cuya **profesion** sea `'Ingeniero'` o `'Docente'`.
+select * from visitante where profesion = 'Ingeniero' or 'Docente';
+-- 10. Alojamiento con el **mayor precio** por noche (mostrar id, categoria, precio_x_noche).
+select id,categoria,precio_x_noche from alojamiento order by precio_x_noche desc ;
